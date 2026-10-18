@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    body { font: 13px/1.45 -apple-system, BlinkMacSystemFont, sans-serif; width: 300px; margin: 12px; color: #1d1d1f; }
+    h1 { font-size: 14px; margin: 0 0 8px; }
+    .row { margin: 4px 0; }
+    .label { color: #6e6e73; }
+    .alert { background: #fdecea; color: #b3261e; padding: 8px; border-radius: 6px; margin: 8px 0; }
+    .buttons { display: flex; gap: 8px; margin-top: 12px; }
+    button { flex: 1; padding: 6px; font: inherit; border-radius: 6px; border: 1px solid #c7c7cc; background: #fff; cursor: pointer; }
+    button.primary { background: #0a66c2; color: #fff; border-color: #0a66c2; }
+    button:disabled { opacity: .5; cursor: default; }
+  </style>
+</head>
+<body>
+  <h1>HouseHunt Reader</h1>
+  <div id="alert" class="alert" hidden></div>
+  <div class="row"><span class="label">Status:</span> <span id="status">…</span></div>
+  <div class="row"><span class="label">Next run:</span> <span id="next">…</span></div>
+  <div class="row"><span class="label">Last run:</span> <span id="last">…</span></div>
+  <div class="row"><span class="label">Last attempt:</span> <span id="attempt">…</span></div>
+  <div class="buttons">
+    <button id="run" class="primary">Run now</button>
+    <button id="toggle">Pause</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

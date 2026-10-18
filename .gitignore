@@ -1,0 +1,16 @@
+# Secrets, personal values and paths on this Mac (copy .env.example to .env)
+.env
+.notion_token
+
+# Your group list (copy groups.example.txt to groups.txt)
+groups.txt
+
+# Collected posts and run logs: other people's names, profile links and phone numbers.
+# If you change these paths in config.json, change them here too.
+raw_posts.txt
+latest_posts.txt
+logs/
+
+# Python and macOS clutter
+__pycache__/
+.DS_Store

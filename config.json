@@ -1,0 +1,14 @@
+{
+  "files": {
+    "groups": "groups.txt",
+    "raw_posts": "raw_posts.txt",
+    "latest_posts": "latest_posts.txt",
+    "logs": "logs"
+  },
+  "schedule": {
+    "run_times": ["09:00", "14:00", "20:00"],
+    "jitter_minutes": 30,
+    "active_hours": ["08:00", "22:30"],
+    "min_hours_between_runs": 3
+  }
+}

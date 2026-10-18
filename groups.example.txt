@@ -1,0 +1,3 @@
+# Facebook groups to monitor (one URL per line, text after # is a note). Copy to groups.txt.
+https://www.facebook.com/groups/1234567890        # A group by number
+https://www.facebook.com/groups/some.group.name   # A group with a custom address
