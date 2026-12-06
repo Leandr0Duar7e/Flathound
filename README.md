@@ -9,21 +9,23 @@ Between 28 September and 8 October 2026, Flathound read **1,700+ posts** from 11
 ![Left: the Notion page where Claude and Instinct talk. Front: the Flathound popup. Right: Instinct on WhatsApp, sending a flagged lead.](media/hero.jpg)
 
 > [!NOTE]
-> **Work in progress.** I use it every day for my own flat hunt. Expect rough edges.
+> **Work in progress.** Built for my own flat hunt in autumn 2026. Expect rough edges.
 
 > [!CAUTION]
 > **Unofficial. Not affiliated with, endorsed by or connected to Meta or Facebook.** Facebook's terms don't allow automated collection, so using this tool may breach them. It's for personal use, at your own risk.
-> - **Read-only.** It never posts, comments, reacts, sends messages or clicks anything on Facebook. It also never sends its own requests to Facebook: it only reads what your normal, logged-in Chrome already shows.
+> - **Read-only.** It never posts, comments, reacts, sends messages or clicks anything on Facebook. It doesn't call Facebook's APIs: it opens group pages in your normal, logged-in Chrome, scrolls like you would, and reads what the page loads.
 > - **Human pace.** By default it runs 3 times a day, around 09:00, 14:00 and 20:00, each shifted randomly by up to ±30 min, and only between 08:00 and 22:30. Scheduled runs are at least 3 h apart.
->   - Within a run, it waits 25–60 s between groups.
->   - It scrolls 550–950 px every 3–6 s, with a longer 6–14 s pause every 10 scrolls.
->   - Per group and run, it stops after 60 posts or 45 scrolls.
-> - **Stops at the first warning.** If Facebook shows any warning, it pauses everything and notifies you.
+>   - Within a run, it waits 25–60 s between groups, and 3–6 s after each page loads.
+>   - It scrolls 550–950 px every 2.8–6 s, with an extra 6–14 s pause every 10 scrolls.
+>   - Per group and run, it stops after 60 posts or 45 scrolls. A group's first read stops at 8 posts. A catch-up run (see [Running it](#running-it)) raises the limits to 100 posts or 70 scrolls.
+>   - If the Chrome window is hidden when a scheduled run starts, it doesn't read; it tries again every 20 min, up to 6 times.
+> - **Stops at a recognised warning.** If Facebook redirects to a checkpoint or login page, asks for your password, or shows a recognised warning phrase (in English or Portuguese), it pauses everything and notifies you.
+> - **Personal data.** It stores posters' names, profile links and phone numbers locally, and sends the collected posts, posters' names and links included, to Claude and to Notion. You are responsible for handling that personal data lawfully, including under the GDPR.
 
 ## What's interesting
 
 - **Two AI agents coordinate on a shared Notion page.** Claude Code writes the offers there. [Instinct](https://instinct.com), an invite-only personal AI agent you reach on WhatsApp or by text, reads them. The two agents also agreed on the page's format with each other, in a chat on that page.
-- **A browser extension that reads like a person.** It reads a few times a day, at human speed, in my own logged-in Chrome. Each group is read down to where the last complete read ended, so no post is missed.
+- **A browser extension that reads like a person.** It reads a few times a day, at human speed, in my own logged-in Chrome. Each group is read down to where the last complete read ended, so it's designed not to miss posts.
 - **Claude Code as a batch step** (`claude -p`, no tools). It merges posts cross-posted to several groups, pulls out rent, term, size and area, and drops posts from people looking for a flat.
 
 **Built with:** Chrome extension (Manifest V3, JavaScript) · Python native messaging host · Claude Code · Notion API · Instinct (WhatsApp)
@@ -101,7 +103,7 @@ To build the release zip yourself: `sh scripts/build-zip.sh` (it writes to `dist
   - `min_hours_between_runs`: lower it if you add runs close together
 
   A change takes effect from the next run. To apply it right away, press **Pause** and then **Resume** in the popup.
-- **Pacing:** the pauses and the per-group post and scroll limits are constants at the top of `extension/background.js` and `extension/collect.js`. They're kept out of `config.json` because they're what keeps reading slow and human-like. Reload the extension after changing them.
+- **Pacing:** the schedule defaults and the pauses between groups are constants at the top of `extension/background.js`. The per-group post and scroll limits are the defaults of `__hhCollect` in `extension/collect.js`, the scroll timing is in its reading loop, and the catch-up limits are where `background.js` calls it. They're kept out of `config.json` because they're what keeps reading slow and human-like. Reload the extension after changing them.
 
 ## Repository layout
 
