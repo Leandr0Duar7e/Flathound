@@ -1,5 +1,5 @@
 #!/bin/sh
-# Registers the HouseHunt helper with Chrome (native messaging). Re-run if you move this folder.
+# Registers the Flathound helper with Chrome (native messaging). Re-run if you move this folder.
 set -e
 DIR="$(cd "$(dirname "$0")" && pwd)"
 HOST_DIR="$HOME/Library/Application Support/Google/Chrome/NativeMessagingHosts"
@@ -11,7 +11,7 @@ chmod +x "$DIR/househunt_host.py" "$DIR/househunt_host.sh"
 cat > "$HOST_DIR/com.househunt.reader.json" <<EOF
 {
   "name": "com.househunt.reader",
-  "description": "HouseHunt Reader helper",
+  "description": "Flathound helper",
   "path": "$DIR/househunt_host.sh",
   "type": "stdio",
   "allowed_origins": ["chrome-extension://$EXTENSION_ID/"]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""HouseHunt helper.
+"""Flathound helper.
 
-Chrome starts this (through househunt_host.sh) as the native messaging host of the HouseHunt Reader extension:
+Chrome starts this (through househunt_host.sh) as the native messaging host of the Flathound extension:
   config -> returns the groups listed in groups.txt
   finish -> saves the run (raw_posts.txt, logs/last_run.json) and starts the publisher in the background
 

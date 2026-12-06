@@ -14,3 +14,6 @@ logs/
 # Python and macOS clutter
 __pycache__/
 .DS_Store
+
+# Release builds (scripts/build-zip.sh)
+dist/

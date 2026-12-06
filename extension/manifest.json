@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "HouseHunt Reader",
+  "name": "Flathound",
   "version": "0.3.0",
   "description": "A few times a day, reads new posts from selected Facebook groups and saves them locally.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwwaKI/E6cVcn7RZOsUYauD+QPC77sZoEk6fFHKrWLg+VIvH0VE2bEX9ha2ptq5gmihXt9ThP5HFl2Z6D4gOtByEbbAEDL6AbWRfN59hPCW9+cNHyAoMbRCjc+tAvKm7uP98tbQcl2s7H9I1VxlZgJwPfkOCQxDiMHNSWxX3JYH0giGaLD5VC6OrIdEo8h9LXJ5abYNQ30R+fZSzhEWny0ZoAL/oZuo5MviWeix6Zqs1TgtssJzvlhZBuQT2AWOyHqBJBnMGriU3xmGRk5UEwBsVEkZDgWaiSDGF1ZBOoR178v66f4W/Go/yzoK+RXQ0wJpGgxMOFzrkXFpOvIV6a6QIDAQAB",
   "permissions": ["alarms", "storage", "scripting", "nativeMessaging", "notifications", "idle"],
   "host_permissions": ["https://www.facebook.com/*"],
   "background": { "service_worker": "background.js" },
-  "action": { "default_popup": "popup.html", "default_title": "HouseHunt Reader" },
+  "action": { "default_popup": "popup.html", "default_title": "Flathound" },
   "icons": { "128": "icon.png" }
 }

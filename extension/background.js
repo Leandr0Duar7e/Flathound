@@ -1,4 +1,4 @@
-// HouseHunt Reader: a few times a day, visit each Facebook group (newest first) in one window,
+// Flathound: a few times a day, visit each Facebook group (newest first) in one window,
 // collect the posts that are new since the last run, and hand them to the local helper.
 // Human pace, read-only, stops everything at the first sign of a Facebook warning.
 
@@ -297,7 +297,7 @@ async function run(trigger) {
       chrome.notifications.create('hh-alert', {
         type: 'basic',
         iconUrl: 'icon.png',
-        title: 'HouseHunt paused',
+        title: 'Flathound paused',
         message: `${alert}. Automatic runs are stopped. Check Facebook yourself, then press Resume.`,
         requireInteraction: true,
       });
